@@ -1,10 +1,5 @@
 <!-- These XML tags are added to Excel sheet Cell A1 at run-time by UDIMAGIC  -->
 <XMLTAGS CELLREFERENCE="A1" FROMROW="4" xmlns:UDF="TallyUDF">
-  <!-- Specifies that the Cell as mentioned above is the key field -->
-  <COLUMNNAME.LIST>
-    <COLUMNNAME>ID</COLUMNNAME>
-    <COLUMNNAME>NAME</COLUMNNAME>
-  </COLUMNNAME.LIST>
   <!-- Create CURRENCY Master -->
   <MASTER TYPE="CURRENCY">
     <COMPANYNAME FORMULA="=X#[1]"/>

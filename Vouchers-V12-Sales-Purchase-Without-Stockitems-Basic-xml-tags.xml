@@ -1,9 +1,4 @@
 <XMLTAGS CELLREFERENCE="A1" FROMROW="5" xmlns:UDF="TallyUDF">
-  <!-- Specifies that this (i.e Column as mentioned above) is the key field -->
-  <COLUMNNAME.LIST>
-    <COLUMNNAME>ID</COLUMNNAME>
-    <COLUMNNAME>NAME</COLUMNNAME>
-  </COLUMNNAME.LIST>
   <!-- Create VOUCHERTYPE Master -->
   <MASTER TYPE="VOUCHERTYPE">
     <COMPANYNAME FORMULA="=AG#[1]"/>

@@ -5,11 +5,6 @@ New Features in v6.0
    This is used to retrieve data from Tally (as it is not there in the Excel sheet)
 -->
 <XMLTAGS CELLREFERENCE="A1" FROMROW="4" xmlns:UDF="TallyUDF">
-  <!-- Specifies that this (i.e Column as mentioned above) is the key field -->
-  <COLUMNNAME.LIST>
-    <COLUMNNAME>ID</COLUMNNAME>
-    <COLUMNNAME>NAME</COLUMNNAME>
-  </COLUMNNAME.LIST>
   <!-- Fields to fetch from Tally -->
   <FETCHOBJECT TYPE="LEDGER">
     <OBJECT COLUMNREFERENCE="L" NAME="" ISMODIFY="No" ISFIXED="No" ISINITIALIZE="No" ISOPTION="No" ISINTERNAL="No"/>

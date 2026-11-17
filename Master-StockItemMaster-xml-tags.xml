@@ -1,10 +1,5 @@
 <!-- These XML tags are added to Excel sheet Cell A1 at run-time by UDIMAGIC  -->
 <XMLTAGS CELLREFERENCE="A1" FROMROW="5" xmlns:UDF="TallyUDF">
-  <!-- Specifies that the Column A is the key-field -->
-  <COLUMNNAME.LIST>
-    <COLUMNNAME>NAME</COLUMNNAME>
-    <COLUMNNAME>ID</COLUMNNAME>
-  </COLUMNNAME.LIST>
   <!-- Create TARIFFCLASSIFICATION Masters -->
   <MASTER TYPE="TARIFFCLASSIFICATION">
     <NAME.LIST>
