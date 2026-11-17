@@ -12,17 +12,17 @@
   <!-- Create STOCKGROUP Masters -->
   <MASTER TYPE="STOCKGROUP">
     <!-- 
-			When ALIAS is specified, NAME.LIST is used 
-			Else NAME.LIST is skipped
-		-->
+      When ALIAS is specified, NAME.LIST is used 
+      Else NAME.LIST is skipped
+    -->
     <NAME.LIST SKIP="=len(trim(D#))=0">
       <NAME COLUMNREFERENCE="B"/>
       <NAME COLUMNREFERENCE="D"/>
     </NAME.LIST>
     <!-- 
-			When ALIAS is NOT specified, NAME is used
-			Else NAME is skipped 
-		-->
+      When ALIAS is NOT specified, NAME is used
+      Else NAME is skipped 
+    -->
     <NAME SKIP="=Not(len(trim(D#))=0)" COLUMNREFERENCE="B"/>
 
     <PARENT COLUMNREFERENCE="C"/>

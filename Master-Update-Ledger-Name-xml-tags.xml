@@ -1,11 +1,11 @@
 <!-- These XML tags are added to Excel sheet at run-time by UDIMAGIC  -->
 <XMLTAGS CELLREFERENCE="A1" xmlns:UDF="TallyUDF">
 
-	<!-- Update LEDGER Masters -->
-	<MASTER TYPE="LEDGER" >
-		<!-- NEW-Name for LEDGER -->
-		<NAME COLUMNREFERENCE="A"/>
-		<!-- OLD-Name for LEDGER -->
-		<OLDNAME COLUMNREFERENCE="B"/>
-	</MASTER>
+  <!-- Update LEDGER Masters -->
+  <MASTER TYPE="LEDGER" >
+    <!-- NEW-Name for LEDGER -->
+    <NAME COLUMNREFERENCE="A"/>
+    <!-- OLD-Name for LEDGER -->
+    <OLDNAME COLUMNREFERENCE="B"/>
+  </MASTER>
 </XMLTAGS>
