@@ -1,7 +1,7 @@
 <XMLTAGS CELLREFERENCE="A1" FROMROW="5" xmlns:UDF="TallyUDF">
   <!-- Create VOUCHERTYPE Master -->
   <MASTER TYPE="VOUCHERTYPE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST TYPE="String">
       <NAME COLUMNREFERENCE="C"/>
     </NAME.LIST>
@@ -13,15 +13,15 @@
   </MASTER>
   <!-- Create CURRENCY Master -->
   <MASTER TYPE="CURRENCY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
-    <ORIGINALNAME COLUMNREFERENCE="IU"/>
-    <MAILINGNAME FORMULA="=IU# &amp; &quot; Curr&quot;"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
+    <ORIGINALNAME COLUMNREFERENCE="IT"/>
+    <MAILINGNAME FORMULA="=IT# &amp; &quot; Curr&quot;"/>
     <DECIMALPLACES>2</DECIMALPLACES>
   </MASTER>
   <!-- TCS u/s 206C -->
   <!-- TCS Nature of Goods -->
   <MASTER TYPE="TDSRATE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST TYPE="String">
       <NAME SKIP="=Or(Not(trim(FW#[1])=&quot;yes&quot;),trim(FZ#)=&quot;not applicable&quot;)" COLUMNREFERENCE="FZ"/>
     </NAME.LIST>
@@ -42,7 +42,7 @@
   </MASTER>
   <!-- Create Sales/Purchase Ledgers -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME FORMULA="=if(len(trim(CD#))&gt;0,CD#,if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;debit note&quot;\125,0))),&quot;PURCHASE &quot;,&quot;SALES &quot;) &amp; (DK#+DM#+DO#+DQ#) &amp; &quot;%&quot;)"/>
     </NAME.LIST>
@@ -53,9 +53,9 @@
     <ISCOSTCENTRESON FORMULA="=if(len(trim(CP#))=0,&quot;No&quot;,&quot;Yes&quot;)"/>
     <AFFECTSSTOCK FORMULA="=if(And(len(trim(BC#))=0,len(trim(BD#))=0),&quot;No&quot;,&quot;Yes&quot;)"/>
     <USEFORVAT>No</USEFORVAT>
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
     <!-- Type of supply : Goods or Services -->
-    <GSTTYPEOFSUPPLY SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=if(And(len(trim(BC#))=0,len(trim(BD#))=0),&quot;Services&quot;,&quot;Goods&quot;)"/>
+    <GSTTYPEOFSUPPLY SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=if(And(len(trim(BC#))=0,len(trim(BD#))=0),&quot;Services&quot;,&quot;Goods&quot;)"/>
     <!-- TCS u/s 206C -->
     <TCSAPPLICABLE SKIP="=Not(trim(FW#[1])=&quot;yes&quot;)">~[~ Applicable</TCSAPPLICABLE>
     <ISTCSAPPLICABLE SKIP="=Not(trim(FW#[1])=&quot;yes&quot;)" COLUMNREFERENCE="FW"/>
@@ -66,7 +66,7 @@
   </MASTER>
   <!-- Create Party LEDGER Masters -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="H"/>
       <NAME COLUMNREFERENCE="I"/>
@@ -78,9 +78,9 @@
     <ADDITIONALNAME COLUMNREFERENCE="H"/>
     <ISBILLWISEON>Yes</ISBILLWISEON>
     <!-- GST fields for PARTY LEDGER -->
-    <GSTREGISTRATIONTYPE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=if(len(trim(J#))=0,&quot;Unregistered&quot;,&quot;Regular&quot;)"/>
+    <GSTREGISTRATIONTYPE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=if(len(trim(J#))=0,&quot;Unregistered&quot;,&quot;Regular&quot;)"/>
     <!-- GSTIN / UIN -->
-    <PARTYGSTIN SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=trim(J#)"/>
+    <PARTYGSTIN SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=trim(J#)"/>
     <COUNTRYNAME FORMULA="=if(len(trim(L#))=0,&quot;India&quot;,L#)"/>
     <COUNTRYOFRESIDENCE FORMULA="=if(len(trim(L#))=0,&quot;India&quot;,L#)"/>
     <!-- 2017-09-14: STATENAME is converted to proper-case  -->
@@ -91,7 +91,7 @@
     <INCOMETAXNUMBER SKIP="=Not(trim(FW#[1])=&quot;yes&quot;)" COLUMNREFERENCE="FY"/>
     <TDSDEDUCTEETYPE SKIP="=Not(trim(FW#[1])=&quot;yes&quot;)" COLUMNREFERENCE="FX"/>
     <!-- Tally Prime 3.0 -->
-    <LEDGSTREGDETAILS.LIST SKIP="=trim(IR#)=&quot;yes&quot;">
+    <LEDGSTREGDETAILS.LIST SKIP="=trim(IQ#)=&quot;yes&quot;">
       <APPLICABLEFROM>20230401</APPLICABLEFROM>
       <GSTREGISTRATIONTYPE FORMULA="=if(len(trim(J#))=0,&quot;Unregistered/Consumer&quot;,&quot;Regular&quot;)"/>
       <STATE FORMULA="=proper(trim(K#))"/>
@@ -108,7 +108,7 @@
   </MASTER>
   <!-- POS Ledgers -->
   <MASTER TYPE="LEDGER" SINGLERECORD="YES">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="GT"/>
     </NAME.LIST>
@@ -116,7 +116,7 @@
     <ISBILLWISEON>Yes</ISBILLWISEON>
   </MASTER>
   <MASTER TYPE="LEDGER" SINGLERECORD="YES">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="GV"/>
     </NAME.LIST>
@@ -124,7 +124,7 @@
     <ISBILLWISEON>Yes</ISBILLWISEON>
   </MASTER>
   <MASTER TYPE="LEDGER" SINGLERECORD="YES">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="GY"/>
     </NAME.LIST>
@@ -132,7 +132,7 @@
     <ISBILLWISEON>Yes</ISBILLWISEON>
   </MASTER>
   <MASTER TYPE="LEDGER" SINGLERECORD="YES">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="HC"/>
     </NAME.LIST>
@@ -141,7 +141,7 @@
   </MASTER>
   <!-- Create Trade discount Master -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME FORMULA="=if(len(trim(BP#))=0,if(Round(BO#,2)=0,&quot;&quot;,&quot;Discount&quot;),BP#)"/>
     </NAME.LIST>
@@ -157,7 +157,7 @@
   </MASTER>
   <!-- Create IGST TAX LEDGER Master -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME FORMULA="=if(len(trim(EA#))&gt;0,EA#,if(Or(IsError(Round(DK#,2)),len(trim(DK#))=0,DK#=0),&quot;&quot;,&quot;IGST &quot; &amp; DK# &amp; &quot;%&quot;))"/>
     </NAME.LIST>
@@ -165,9 +165,9 @@
     <PARENT COLUMNREFERENCE="GR"/>
     <ISCOSTCENTRESON>No</ISCOSTCENTRESON>
     <AFFECTSSTOCK>No</AFFECTSSTOCK>
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
-    <GSTDUTYHEAD SKIP="=trim(IR#)=&quot;yes&quot;">Integrated Tax</GSTDUTYHEAD>
-    <TAXTYPE SKIP="=trim(IR#)=&quot;yes&quot;">GST</TAXTYPE>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
+    <GSTDUTYHEAD SKIP="=trim(IQ#)=&quot;yes&quot;">Integrated Tax</GSTDUTYHEAD>
+    <TAXTYPE SKIP="=trim(IQ#)=&quot;yes&quot;">GST</TAXTYPE>
     <!-- 
         2018-06-28 :Now TAXRATE is included in Tax Ledgers only
         Earlier: TAXRATE not included as it may create confusion 
@@ -183,7 +183,7 @@
   </MASTER>
   <!-- Create CGST TAX LEDGER Master -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME FORMULA="=if(len(trim(EB#))&gt;0,EB#,if(Or(IsError(Round(DM#,2)),len(trim(DM#))=0,DM#=0),&quot;&quot;,&quot;CGST &quot; &amp; DM# &amp; &quot;%&quot;))"/>
     </NAME.LIST>
@@ -191,9 +191,9 @@
     <PARENT COLUMNREFERENCE="GR"/>
     <ISCOSTCENTRESON>No</ISCOSTCENTRESON>
     <AFFECTSSTOCK>No</AFFECTSSTOCK>
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
-    <GSTDUTYHEAD SKIP="=trim(IR#)=&quot;yes&quot;">Central Tax</GSTDUTYHEAD>
-    <TAXTYPE SKIP="=trim(IR#)=&quot;yes&quot;">GST</TAXTYPE>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
+    <GSTDUTYHEAD SKIP="=trim(IQ#)=&quot;yes&quot;">Central Tax</GSTDUTYHEAD>
+    <TAXTYPE SKIP="=trim(IQ#)=&quot;yes&quot;">GST</TAXTYPE>
     <!-- 
         2018-06-28 :Now TAXRATE is included in Tax Ledgers only
         Earlier: TAXRATE not included as it may create confusion 
@@ -209,7 +209,7 @@
   </MASTER>
   <!-- Create SGST TAX LEDGER Master -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME FORMULA="=if(len(trim(EC#))&gt;0,EC#,if(Or(IsError(Round(DO#,2)),len(trim(DO#))=0,DO#=0),&quot;&quot;,&quot;SGST &quot; &amp; DO# &amp; &quot;%&quot;))"/>
     </NAME.LIST>
@@ -217,9 +217,9 @@
     <PARENT COLUMNREFERENCE="GR"/>
     <ISCOSTCENTRESON>No</ISCOSTCENTRESON>
     <AFFECTSSTOCK>No</AFFECTSSTOCK>
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
-    <GSTDUTYHEAD SKIP="=trim(IR#)=&quot;yes&quot;">State Tax</GSTDUTYHEAD>
-    <TAXTYPE SKIP="=trim(IR#)=&quot;yes&quot;">GST</TAXTYPE>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
+    <GSTDUTYHEAD SKIP="=trim(IQ#)=&quot;yes&quot;">State Tax</GSTDUTYHEAD>
+    <TAXTYPE SKIP="=trim(IQ#)=&quot;yes&quot;">GST</TAXTYPE>
     <!-- 
         2018-06-28 :Now TAXRATE is included in Tax Ledgers only
         Earlier: TAXRATE not included as it may create confusion 
@@ -235,7 +235,7 @@
   </MASTER>
   <!-- Create UT TAX LEDGER Master -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME FORMULA="=if(len(trim(ED#))&gt;0,ED#,if(Or(IsError(Round(DQ#,2)),len(trim(DQ#))=0,DQ#=0),&quot;&quot;,&quot;UT &quot; &amp; DQ# &amp; &quot;%&quot;))"/>
     </NAME.LIST>
@@ -243,9 +243,9 @@
     <PARENT COLUMNREFERENCE="GR"/>
     <ISCOSTCENTRESON>No</ISCOSTCENTRESON>
     <AFFECTSSTOCK>No</AFFECTSSTOCK>
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
-    <GSTDUTYHEAD SKIP="=trim(IR#)=&quot;yes&quot;">UT Tax</GSTDUTYHEAD>
-    <TAXTYPE SKIP="=trim(IR#)=&quot;yes&quot;">GST</TAXTYPE>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
+    <GSTDUTYHEAD SKIP="=trim(IQ#)=&quot;yes&quot;">UT Tax</GSTDUTYHEAD>
+    <TAXTYPE SKIP="=trim(IQ#)=&quot;yes&quot;">GST</TAXTYPE>
     <!-- 
         2018-06-28 :Now TAXRATE is included in Tax Ledgers only
         Earlier: TAXRATE not included as it may create confusion 
@@ -261,7 +261,7 @@
   </MASTER>
   <!-- Create Cess LEDGER Master -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME FORMULA="=if(len(trim(EE#))&gt;0,EE#,if(Or(IsError(Round(DS#,2)),len(trim(DS#))=0,DS#=0),&quot;&quot;,&quot;Cess &quot; &amp; DS# &amp; &quot;%&quot;))"/>
     </NAME.LIST>
@@ -269,9 +269,9 @@
     <PARENT COLUMNREFERENCE="GR"/>
     <ISCOSTCENTRESON>No</ISCOSTCENTRESON>
     <AFFECTSSTOCK>No</AFFECTSSTOCK>
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
-    <GSTDUTYHEAD SKIP="=trim(IR#)=&quot;yes&quot;">Cess</GSTDUTYHEAD>
-    <TAXTYPE SKIP="=trim(IR#)=&quot;yes&quot;">GST</TAXTYPE>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
+    <GSTDUTYHEAD SKIP="=trim(IQ#)=&quot;yes&quot;">Cess</GSTDUTYHEAD>
+    <TAXTYPE SKIP="=trim(IQ#)=&quot;yes&quot;">GST</TAXTYPE>
     <CESSVALUATIONMETHOD>Based on Value</CESSVALUATIONMETHOD>
     <!-- 
         2018-06-28 :Now TAXRATE is included in Tax Ledgers only
@@ -288,7 +288,7 @@
   </MASTER>
   <!-- Create Additional Cess LEDGER Master -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME FORMULA="=if(len(trim(EF#))&gt;0,EF#,if(Or(IsError(Round(DU#,2)),len(trim(DU#))=0,DU#=0),&quot;&quot;,&quot;Addl Cess - &quot; &amp; DU#))"/>
     </NAME.LIST>
@@ -296,9 +296,9 @@
     <PARENT COLUMNREFERENCE="GR"/>
     <ISCOSTCENTRESON>No</ISCOSTCENTRESON>
     <AFFECTSSTOCK>No</AFFECTSSTOCK>
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
-    <GSTDUTYHEAD SKIP="=trim(IR#)=&quot;yes&quot;">Cess</GSTDUTYHEAD>
-    <TAXTYPE SKIP="=trim(IR#)=&quot;yes&quot;">GST</TAXTYPE>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
+    <GSTDUTYHEAD SKIP="=trim(IQ#)=&quot;yes&quot;">Cess</GSTDUTYHEAD>
+    <TAXTYPE SKIP="=trim(IQ#)=&quot;yes&quot;">GST</TAXTYPE>
     <CESSVALUATIONMETHOD>Based on Quantity</CESSVALUATIONMETHOD>
     <!-- 
         2018-06-28 :Now TAXRATE is included in Tax Ledgers only
@@ -315,7 +315,7 @@
   </MASTER>
   <!-- Create State Cess LEDGER Master -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME FORMULA="=if(len(trim(EG#))&gt;0,EG#,if(Or(IsError(Round(DW#,2)),len(trim(DW#))=0,DW#=0),&quot;&quot;,&quot;State Cess &quot; &amp; DW# &amp; &quot;%&quot;))"/>
     </NAME.LIST>
@@ -323,9 +323,9 @@
     <PARENT COLUMNREFERENCE="GR"/>
     <ISCOSTCENTRESON>No</ISCOSTCENTRESON>
     <AFFECTSSTOCK>No</AFFECTSSTOCK>
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
-    <GSTDUTYHEAD SKIP="=trim(IR#)=&quot;yes&quot;">State Cess</GSTDUTYHEAD>
-    <TAXTYPE SKIP="=trim(IR#)=&quot;yes&quot;">GST</TAXTYPE>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
+    <GSTDUTYHEAD SKIP="=trim(IQ#)=&quot;yes&quot;">State Cess</GSTDUTYHEAD>
+    <TAXTYPE SKIP="=trim(IQ#)=&quot;yes&quot;">GST</TAXTYPE>
     <CESSVALUATIONMETHOD>Based on Value</CESSVALUATIONMETHOD>
     <!--
         2018-06-28 :Now TAXRATE is included in Tax Ledgers only
@@ -342,7 +342,7 @@
   </MASTER>
   <!-- Create State Additional Cess LEDGER Master -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME FORMULA="=if(len(trim(EH#))&gt;0,EH#,if(Or(IsError(Round(DY#,2)),len(trim(DY#))=0,DY#=0),&quot;&quot;,&quot;State Addl Cess - &quot; &amp; DY#))"/>
     </NAME.LIST>
@@ -350,9 +350,9 @@
     <PARENT COLUMNREFERENCE="GR"/>
     <ISCOSTCENTRESON>No</ISCOSTCENTRESON>
     <AFFECTSSTOCK>No</AFFECTSSTOCK>
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
-    <GSTDUTYHEAD SKIP="=trim(IR#)=&quot;yes&quot;">State Cess</GSTDUTYHEAD>
-    <TAXTYPE SKIP="=trim(IR#)=&quot;yes&quot;">GST</TAXTYPE>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
+    <GSTDUTYHEAD SKIP="=trim(IQ#)=&quot;yes&quot;">State Cess</GSTDUTYHEAD>
+    <TAXTYPE SKIP="=trim(IQ#)=&quot;yes&quot;">GST</TAXTYPE>
     <CESSVALUATIONMETHOD>Based on Quantity</CESSVALUATIONMETHOD>
     <!--
         2018-06-28 :Now TAXRATE is included in Tax Ledgers only
@@ -369,7 +369,7 @@
   </MASTER>
   <!-- Create Other LEDGERs before taxes -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="CQ"/>
     </NAME.LIST>
@@ -377,14 +377,14 @@
     <ISCOSTCENTRESON FORMULA="=if(len(trim(CT#))=0,&quot;No&quot;,&quot;Yes&quot;)"/>
     <TAXTYPE>Others</TAXTYPE>
     <GSTAPPLICABLE>~[~ Not Applicable</GSTAPPLICABLE>
-    <APPROPRIATEFOR SKIP="=trim(IR#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
-    <GSTAPPROPRIATETO SKIP="=trim(IR#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
+    <APPROPRIATEFOR SKIP="=trim(IQ#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
+    <GSTAPPROPRIATETO SKIP="=trim(IQ#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
     <EXCISEALLOCTYPE>Based on Value</EXCISEALLOCTYPE>
     <ISEXCISEAPPLICABLE>Yes</ISEXCISEAPPLICABLE>
   </MASTER>
   <!-- Create Other LEDGERs before taxes -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="CU"/>
     </NAME.LIST>
@@ -392,14 +392,14 @@
     <ISCOSTCENTRESON FORMULA="=if(len(trim(CX#))=0,&quot;No&quot;,&quot;Yes&quot;)"/>
     <TAXTYPE>Others</TAXTYPE>
     <GSTAPPLICABLE>~[~ Not Applicable</GSTAPPLICABLE>
-    <APPROPRIATEFOR SKIP="=trim(IR#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
-    <GSTAPPROPRIATETO SKIP="=trim(IR#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
+    <APPROPRIATEFOR SKIP="=trim(IQ#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
+    <GSTAPPROPRIATETO SKIP="=trim(IQ#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
     <EXCISEALLOCTYPE>Based on Value</EXCISEALLOCTYPE>
     <ISEXCISEAPPLICABLE>Yes</ISEXCISEAPPLICABLE>
   </MASTER>
   <!-- Create Other LEDGERs before taxes -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="CY"/>
     </NAME.LIST>
@@ -407,44 +407,44 @@
     <ISCOSTCENTRESON FORMULA="=if(len(trim(DB#))=0,&quot;No&quot;,&quot;Yes&quot;)"/>
     <TAXTYPE>Others</TAXTYPE>
     <GSTAPPLICABLE>~[~ Not Applicable</GSTAPPLICABLE>
-    <APPROPRIATEFOR SKIP="=trim(IR#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
-    <GSTAPPROPRIATETO SKIP="=trim(IR#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
+    <APPROPRIATEFOR SKIP="=trim(IQ#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
+    <GSTAPPROPRIATETO SKIP="=trim(IQ#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
     <EXCISEALLOCTYPE>Based on Value</EXCISEALLOCTYPE>
     <ISEXCISEAPPLICABLE>Yes</ISEXCISEAPPLICABLE>
   </MASTER>
   <!-- Create Other LEDGERs before taxes -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="DC"/>
     </NAME.LIST>
     <PARENT SKIP="=Not(len(trim(GQ#))=0)" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;debit note&quot;\125,0))),&quot;Indirect expenses&quot;,&quot;Indirect Incomes&quot;)"/>
     <ISCOSTCENTRESON FORMULA="=if(len(trim(DF#))=0,&quot;No&quot;,&quot;Yes&quot;)"/>
     <TAXTYPE>Others</TAXTYPE>
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;">~[~ Not Applicable</GSTAPPLICABLE>
-    <APPROPRIATEFOR SKIP="=trim(IR#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;">~[~ Not Applicable</GSTAPPLICABLE>
+    <APPROPRIATEFOR SKIP="=trim(IQ#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
     <GSTAPPROPRIATETO>Both</GSTAPPROPRIATETO>
     <EXCISEALLOCTYPE>Based on Value</EXCISEALLOCTYPE>
     <ISEXCISEAPPLICABLE>Yes</ISEXCISEAPPLICABLE>
   </MASTER>
   <!-- Create Other LEDGERs before taxes -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="DG"/>
     </NAME.LIST>
     <PARENT SKIP="=Not(len(trim(GQ#))=0)" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;debit note&quot;\125,0))),&quot;Indirect expenses&quot;,&quot;Indirect Incomes&quot;)"/>
     <ISCOSTCENTRESON FORMULA="=if(len(trim(DJ#))=0,&quot;No&quot;,&quot;Yes&quot;)"/>
     <TAXTYPE>Others</TAXTYPE>
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;">~[~ Not Applicable</GSTAPPLICABLE>
-    <APPROPRIATEFOR SKIP="=trim(IR#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;">~[~ Not Applicable</GSTAPPLICABLE>
+    <APPROPRIATEFOR SKIP="=trim(IQ#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
     <GSTAPPROPRIATETO>Both</GSTAPPROPRIATETO>
     <EXCISEALLOCTYPE>Based on Value</EXCISEALLOCTYPE>
     <ISEXCISEAPPLICABLE>Yes</ISEXCISEAPPLICABLE>
   </MASTER>
   <!-- Create Other LEDGERs after taxes -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="EI"/>
     </NAME.LIST>
@@ -453,7 +453,7 @@
   </MASTER>
   <!-- Create Other LEDGERs after taxes -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="EM"/>
     </NAME.LIST>
@@ -462,7 +462,7 @@
   </MASTER>
   <!-- Create Other LEDGERs after taxes -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="EQ"/>
     </NAME.LIST>
@@ -471,7 +471,7 @@
   </MASTER>
   <!-- Create Other LEDGERs after taxes -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="EU"/>
     </NAME.LIST>
@@ -480,7 +480,7 @@
   </MASTER>
   <!-- Create Other LEDGERs after taxes -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="EY"/>
     </NAME.LIST>
@@ -489,7 +489,7 @@
   </MASTER>
   <!-- TCS u/s 206C -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME SKIP="=Not(trim(FW#[1])=&quot;yes&quot;)" COLUMNREFERENCE="GD"/>
     </NAME.LIST>
@@ -499,16 +499,16 @@
   </MASTER>
   <!-- Create Round Off LEDGER Master -->
   <MASTER TYPE="LEDGER">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
-      <NAME FORMULA="=if(len(trim(IP#))=0,&quot;Round Off&quot;,IP#)"/>
+      <NAME FORMULA="=if(len(trim(IO#))=0,&quot;Round Off&quot;,IO#)"/>
     </NAME.LIST>
     <PARENT>Indirect Expenses</PARENT>
     <ISCOSTCENTRESON>No</ISCOSTCENTRESON>
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="N"/>
     </NAME.LIST>
@@ -517,7 +517,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="O"/>
     </NAME.LIST>
@@ -527,7 +527,7 @@
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="CO"/>
     </NAME.LIST>
@@ -536,7 +536,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="CP"/>
     </NAME.LIST>
@@ -546,7 +546,7 @@
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="CS"/>
     </NAME.LIST>
@@ -555,7 +555,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="CT"/>
     </NAME.LIST>
@@ -565,7 +565,7 @@
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="CW"/>
     </NAME.LIST>
@@ -574,7 +574,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="CX"/>
     </NAME.LIST>
@@ -584,7 +584,7 @@
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="DA"/>
     </NAME.LIST>
@@ -593,7 +593,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="DB"/>
     </NAME.LIST>
@@ -603,7 +603,7 @@
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="DE"/>
     </NAME.LIST>
@@ -612,7 +612,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="DF"/>
     </NAME.LIST>
@@ -622,7 +622,7 @@
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="DI"/>
     </NAME.LIST>
@@ -631,7 +631,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="DJ"/>
     </NAME.LIST>
@@ -641,7 +641,7 @@
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="EK"/>
     </NAME.LIST>
@@ -650,7 +650,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="EL"/>
     </NAME.LIST>
@@ -660,7 +660,7 @@
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="EO"/>
     </NAME.LIST>
@@ -669,7 +669,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="EP"/>
     </NAME.LIST>
@@ -679,7 +679,7 @@
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="ES"/>
     </NAME.LIST>
@@ -688,7 +688,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="ET"/>
     </NAME.LIST>
@@ -698,7 +698,7 @@
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="EW"/>
     </NAME.LIST>
@@ -707,7 +707,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="EX"/>
     </NAME.LIST>
@@ -717,7 +717,7 @@
   </MASTER>
   <!-- Cost Category -->
   <MASTER TYPE="COSTCATEGORY">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="FA"/>
     </NAME.LIST>
@@ -726,7 +726,7 @@
   </MASTER>
   <!-- Cost Centre -->
   <MASTER TYPE="COSTCENTRE">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME.LIST>
       <NAME COLUMNREFERENCE="FB"/>
     </NAME.LIST>
@@ -736,7 +736,7 @@
   </MASTER>
   <!-- Create a SINGLE UNIT Master -->
   <MASTER TYPE="UNIT" SINGLERECORD="Yes">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME>Nos</NAME>
     <ISSIMPLEUNIT>Yes</ISSIMPLEUNIT>
     <GSTREPUOM>NOS-NUMBERS</GSTREPUOM>
@@ -748,7 +748,7 @@
   </MASTER>
   <!-- Create UNIT Master -->
   <MASTER TYPE="UNIT">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME COLUMNREFERENCE="BG"/>
     <ISSIMPLEUNIT>Yes</ISSIMPLEUNIT>
     <GSTREPUOM SKIP="=Not(trim(BG#)=&quot;nos&quot;)">NOS-NUMBERS</GSTREPUOM>
@@ -765,16 +765,16 @@
   </MASTER>
   <!-- Create Godown Masters -->
   <MASTER TYPE="GODOWN">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <NAME COLUMNREFERENCE="BB"/>
     <PARENT/>
   </MASTER>
   <!-- Create STOCKITEM Masters -->
   <MASTER TYPE="STOCKITEM">
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <OLDNAME FORMULA="=if(len(trim(BD#))=0,BC#,BD#)"/>
     <!-- Overwrite existing ITEMs -->
-    <IMPORTDUPS FORMULA="=if(And(Not(IsError(IQ#)),len(trim(IQ#))&gt;0,IQ#=&quot;yes&quot;),&quot;Modify with new data&quot;,&quot;Ignore Duplicates&quot;)"/>
+    <IMPORTDUPS FORMULA="=if(And(Not(IsError(IP#)),len(trim(IP#))&gt;0,IP#=&quot;yes&quot;),&quot;Modify with new data&quot;,&quot;Ignore Duplicates&quot;)"/>
     <!-- Create new item with Name or PartNo -->
     <NAME FORMULA="=if(len(trim(BC#))=0,BD#,BC#)"/>
     <!-- SKIP if both Name and Part No are empty -->
@@ -785,10 +785,10 @@
     <HASMFGDATE FORMULA="=if(len(trim(CB#))=0,&quot;&quot;,&quot;Yes&quot;)"/>
     <ISPERISHABLEON FORMULA="=if(len(trim(CC#))=0,&quot;&quot;,&quot;Yes&quot;)"/>
     <!-- GST details -->
-    <GSTAPPLICABLE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
+    <GSTAPPLICABLE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=&quot;~[~ Applicable&quot;"/>
     <!-- Type of supply : Hard coded -->
-    <GSTTYPEOFSUPPLY SKIP="=trim(IR#)=&quot;yes&quot;">Goods</GSTTYPEOFSUPPLY>
-    <GSTDETAILS.LIST SKIP="=trim(IR#)=&quot;yes&quot;">
+    <GSTTYPEOFSUPPLY SKIP="=trim(IQ#)=&quot;yes&quot;">Goods</GSTTYPEOFSUPPLY>
+    <GSTDETAILS.LIST SKIP="=trim(IQ#)=&quot;yes&quot;">
       <!-- Tally Prime 3.0 -->
       <SRCOFGSTDETAILS>Specify Details Here</SRCOFGSTDETAILS>
       <!-- Hard coded -->
@@ -858,7 +858,7 @@
       <TEMPGSTDETAILSLABRATES.LIST></TEMPGSTDETAILSLABRATES.LIST>
     </GSTDETAILS.LIST>
     <!-- Tally Prime 3.0 -->
-    <HSNDETAILS.LIST SKIP="=trim(IR#)=&quot;yes&quot;">
+    <HSNDETAILS.LIST SKIP="=trim(IQ#)=&quot;yes&quot;">
       <APPLICABLEFROM>20230401</APPLICABLEFROM>
       <HSNCODE COLUMNREFERENCE="BF"/>
       <HSN COLUMNREFERENCE="BE"/>
@@ -874,12 +874,12 @@
   </MASTER>
   <VOUCHER12 SKIP="=trim(HK#)=&quot;Yes&quot;">
     <!-- Tally Prime 3.0 -->
-    <GSTREGISTRATION TAXTYPE="GST" COLUMNREFERENCE="JB"/>
-    <CMPGSTSTATE COLUMNREFERENCE="JA"/>
-    <CMPGSTIN COLUMNREFERENCE="JC"/>
-    <CMPGSTREGISTRATIONTYPE COLUMNREFERENCE="JD"/>
+    <GSTREGISTRATION TAXTYPE="GST" COLUMNREFERENCE="JA"/>
+    <CMPGSTSTATE COLUMNREFERENCE="IZ"/>
+    <CMPGSTIN COLUMNREFERENCE="JB"/>
+    <CMPGSTREGISTRATIONTYPE COLUMNREFERENCE="JC"/>
     <PARTYADDRESSTYPE ISEMPTY="Yes" FORMULA="=proper(trim(R#))"/>
-    <COMPANYNAME FORMULA="=IZ#[1]"/>
+    <COMPANYNAME FORMULA="=IY#[1]"/>
     <GUID FORMULA="=+&quot;udi-H6W7QN-&quot; &amp; A# &amp; &quot;-&quot; &amp; C# &amp; &quot;-&quot; &amp; E#"/>
     <DATE COLUMNREFERENCE="E"/>
     <EFFECTIVEDATE COLUMNREFERENCE="E"/>
@@ -906,7 +906,7 @@
     <DISPATCHFROMPLACE COLUMNREFERENCE="GN"/>
     <DISPATCHFROMPINCODE COLUMNREFERENCE="GO"/>
     <EICHECKPOST COLUMNREFERENCE="AX"/>
-    <NARRATION ISEMPTY="Yes" COLUMNREFERENCE="IN"/>
+    <NARRATION ISEMPTY="Yes" COLUMNREFERENCE="IM"/>
     <!-- Additional details : Export Taxable -->
     <SHIPPINGBILLNO SKIP="=Not(trim(B#)=&quot;Sales&quot;)" COLUMNREFERENCE="HL"/>
     <SHIPPINGBILLDATE SKIP="=Not(trim(B#)=&quot;Sales&quot;)" COLUMNREFERENCE="HM"/>
@@ -920,15 +920,15 @@
     <POSGIFTLEDGER COLUMNREFERENCE="GT"/>
     <POSCHEQUELEDGER COLUMNREFERENCE="GY"/>
     <!-- POS Cash tendered -->
-    <POSCASHRECEIVED FORMULA="=Round({Round(HE#,2)},if(trim(IO#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+    <POSCASHRECEIVED FORMULA="=Round({Round(HE#,2)},if(trim(IN#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
     <!-- Other POS details -->
     <POSCARDNUMBER COLUMNREFERENCE="GX"/>
     <POSCHEQUENUMBER COLUMNREFERENCE="HB"/>
     <POSCHEQUEBANKNAME COLUMNREFERENCE="HA"/>
     <ISINVOICE FORMULA="=if(And(len(trim(BC#))=0,len(trim(BD#))=0),&quot;No&quot;,&quot;Yes&quot;)"/>
     <PERSISTEDVIEW FORMULA="=if(And(len(trim(BC#))=0,len(trim(BD#))=0),&quot;Accounting Voucher View&quot;,&quot;Invoice Voucher View&quot;)"/>
-    <ISINVOICE COLUMNREFERENCE="IS"/>
-    <PERSISTEDVIEW SKIP="=len(trim(IS#))=0" FORMULA="=if(trim(IS#)=&quot;Yes&quot;,&quot;Invoice Voucher View&quot;,&quot;Accounting Voucher View&quot;)"/>
+    <ISINVOICE COLUMNREFERENCE="IR"/>
+    <PERSISTEDVIEW SKIP="=len(trim(IR#))=0" FORMULA="=if(trim(IR#)=&quot;Yes&quot;,&quot;Invoice Voucher View&quot;,&quot;Accounting Voucher View&quot;)"/>
     <!-- Actual vs Billed qty -->
     <DIFFACTUALQTY FORMULA="=if(len(trim(BH#))=0,&quot;No&quot;,&quot;Yes&quot;)"/>
     <!-- For Purchase -->
@@ -937,8 +937,8 @@
     </UDF:REFERENCEDATE.LIST>
     <REFERENCEDATE COLUMNREFERENCE="G"/>
     <!-- 2017-09-14: Update GSTIN -->
-    <PARTYGSTIN SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=if(len(trim(P#))=0,trim(J#),&quot;&quot;)"/>
-    <PARTYGSTIN SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=trim(AB#)"/>
+    <PARTYGSTIN SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=if(len(trim(P#))=0,trim(J#),&quot;&quot;)"/>
+    <PARTYGSTIN SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=trim(AB#)"/>
     <!-- 2017-09-14: STATENAME is converted to proper-case  -->
     <STATENAME FORMULA="=if(And(len(trim(P#))&gt;0,len(trim(Y#))&gt;0),proper(trim(Y#)),proper(trim(K#)))"/>
     <PLACEOFSUPPLY FORMULA="=if(len(trim(M#))&gt;0,proper(trim(M#)),if(And(len(trim(P#))&gt;0,len(trim(Y#))&gt;0),proper(trim(Y#)),proper(trim(K#))))"/>
@@ -999,9 +999,9 @@
     <BASICSHIPVESSELNO COLUMNREFERENCE="BA"/>
     <!-- Other GST details -->
     <GSTNATUREOFRETURN SKIP="=IsError(Match(trim(B#[1]),\123&quot;credit note&quot;,&quot;debit note&quot;\125,0))" FORMULA="=if(len(trim(FS#))=0,&quot;01-Sales Return&quot;,FS#)"/>
-    <VATPARTYTRANSRETURNNUMBER SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=if(len(trim(FT#))=0,F#,FT#)"/>
-    <VATPARTYTRANSRETURNDATE SKIP="=trim(IR#)=&quot;yes&quot;" FORMULA="=if(len(trim(FU#))=0,G#,FU#)"/>
-    <URDORIGINALSALEVALUE SKIP="=trim(IR#)=&quot;yes&quot;" COLUMNREFERENCE="FV"/>
+    <VATPARTYTRANSRETURNNUMBER SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=if(len(trim(FT#))=0,F#,FT#)"/>
+    <VATPARTYTRANSRETURNDATE SKIP="=trim(IQ#)=&quot;yes&quot;" FORMULA="=if(len(trim(FU#))=0,G#,FU#)"/>
+    <URDORIGINALSALEVALUE SKIP="=trim(IQ#)=&quot;yes&quot;" COLUMNREFERENCE="FV"/>
     <!-- Other settings -->
     <ISCANCELLED COLUMNREFERENCE="HG"/>
     <ISOPTIONAL COLUMNREFERENCE="HH"/>
@@ -1013,34 +1013,34 @@
     <EWAYBILLDETAILS.LIST>
       <!--CONSIGNORADDRESS.LIST TYPE="String"-->
       <CONSIGNORADDRESS.LIST>
+        <CONSIGNORADDRESS COLUMNREFERENCE="HV"/>
         <CONSIGNORADDRESS COLUMNREFERENCE="HW"/>
-        <CONSIGNORADDRESS COLUMNREFERENCE="HX"/>
       </CONSIGNORADDRESS.LIST>
       <!--CONSIGNEEADDRESS.LIST TYPE="String"-->
       <CONSIGNEEADDRESS.LIST>
+        <CONSIGNEEADDRESS COLUMNREFERENCE="IA"/>
         <CONSIGNEEADDRESS COLUMNREFERENCE="IB"/>
-        <CONSIGNEEADDRESS COLUMNREFERENCE="IC"/>
       </CONSIGNEEADDRESS.LIST>
       <DOCUMENTTYPE COLUMNREFERENCE="HT"/>
-      <CONSIGNEEPINCODE COLUMNREFERENCE="IE"/>
+      <CONSIGNEEPINCODE COLUMNREFERENCE="ID"/>
       <BILLNUMBER COLUMNREFERENCE="HQ"/>
       <BILLDATE COLUMNREFERENCE="HR"/>
       <SUBTYPE COLUMNREFERENCE="HS"/>
-      <CONSIGNORPINCODE COLUMNREFERENCE="HZ"/>
-      <CONSIGNORPLACE COLUMNREFERENCE="HY"/>
-      <CONSIGNEEPLACE COLUMNREFERENCE="ID"/>
-      <SHIPPEDFROMSTATE COLUMNREFERENCE="HV"/>
-      <SHIPPEDTOSTATE COLUMNREFERENCE="IA"/>
+      <CONSIGNORPINCODE COLUMNREFERENCE="HY"/>
+      <CONSIGNORPLACE COLUMNREFERENCE="HX"/>
+      <CONSIGNEEPLACE COLUMNREFERENCE="IC"/>
+      <SHIPPEDFROMSTATE COLUMNREFERENCE="HU"/>
+      <SHIPPEDTOSTATE COLUMNREFERENCE="HZ"/>
       <IGNOREGSTINVALIDATION>No</IGNOREGSTINVALIDATION>
       <TRANSPORTDETAILS.LIST>
-        <DOCUMENTDATE COLUMNREFERENCE="IM"/>
-        <TRANSPORTERNAME COLUMNREFERENCE="IH"/>
-        <TRANSPORTERID COLUMNREFERENCE="II"/>
-        <TRANSPORTMODE COLUMNREFERENCE="IF"/>
-        <VEHICLENUMBER COLUMNREFERENCE="IJ"/>
-        <DOCUMENTNUMBER COLUMNREFERENCE="IL"/>
-        <VEHICLETYPE COLUMNREFERENCE="IK"/>
-        <DISTANCE COLUMNREFERENCE="IG"/>
+        <DOCUMENTDATE COLUMNREFERENCE="IL"/>
+        <TRANSPORTERNAME COLUMNREFERENCE="IG"/>
+        <TRANSPORTERID COLUMNREFERENCE="IH"/>
+        <TRANSPORTMODE COLUMNREFERENCE="IE"/>
+        <VEHICLENUMBER COLUMNREFERENCE="II"/>
+        <DOCUMENTNUMBER COLUMNREFERENCE="IK"/>
+        <VEHICLETYPE COLUMNREFERENCE="IJ"/>
+        <DISTANCE COLUMNREFERENCE="IF"/>
         <IGNOREVEHICLENOVALIDATION>No</IGNOREVEHICLENOVALIDATION>
       </TRANSPORTDETAILS.LIST>
     </EWAYBILLDETAILS.LIST>
@@ -1048,25 +1048,25 @@
     <LEDGERENTRIES.LIST SKIP="=And(len(trim(H#))=0,len(trim(I#))=0)" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME FORMULA="=if(len(trim(I#))=0,H#,I#)"/>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;No&quot;,&quot;Yes&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FOREXAMOUNT="=Round({IY#},2)" SKIP="=Not(Round(GU#+GW#+GZ#+HD#,2)=0)" FORMULA="=Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#,2)+Round(CV#,2)+Round(CZ#,2)+Round(DD#,2)+Round(DH#,2)}+{Round(EJ#,2)+Round(EN#,2)+Round(ER#,2)+Round(EV#,2)+Round(EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},2),if(trim(IO#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FOREXAMOUNT="=Round({IX#},2)" SKIP="=Not(Round(GU#+GW#+GZ#+HD#,2)=0)" FORMULA="=Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#,2)+Round(CV#,2)+Round(CZ#,2)+Round(DD#,2)+Round(DH#,2)}+{Round(EJ#,2)+Round(EN#,2)+Round(ER#,2)+Round(EV#,2)+Round(EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},2),if(trim(IN#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
       <BILLALLOCATIONS.LIST SKIP="=Or(Len(trim(FD#))=0,Round(FE#,2)=0)" SCROLL="YES">
         <NAME COLUMNREFERENCE="FD"/>
         <BILLTYPE COLUMNREFERENCE="FC"/>
         <BILLCREDITPERIOD COLUMNREFERENCE="FF"/>
-        <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" SKIP="=Not(Round(GU#+GW#+GZ#+HD#,2)=0)" FORMULA="=Round(FE#,2)*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+        <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" SKIP="=Not(Round(GU#+GW#+GZ#+HD#,2)=0)" FORMULA="=Round(FE#,2)*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
       </BILLALLOCATIONS.LIST>
       <BILLALLOCATIONS.LIST SKIP="=Or(Len(trim(FD#))&gt;0,Len(trim(D#))=0)">
         <NAME FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;debit note&quot;\125,0))),if(len(trim(F#))=0,D#,F#),D#)"/>
         <BILLTYPE>New Ref</BILLTYPE>
         <BILLCREDITPERIOD COLUMNREFERENCE="FF"/>
-        <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" SKIP="=Not(Round(GU#+GW#+GZ#+HD#,2)=0)" FORMULA="=Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#,2)+Round(CV#,2)+Round(CZ#,2)+Round(DD#,2)+Round(DH#,2)}+{Round(EJ#,2)+Round(EN#,2)+Round(ER#,2)+Round(EV#,2)+Round(EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},2),if(trim(IO#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+        <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" SKIP="=Not(Round(GU#+GW#+GZ#+HD#,2)=0)" FORMULA="=Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#,2)+Round(CV#,2)+Round(CZ#,2)+Round(DD#,2)+Round(DH#,2)}+{Round(EJ#,2)+Round(EN#,2)+Round(ER#,2)+Round(EV#,2)+Round(EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},2),if(trim(IN#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
       </BILLALLOCATIONS.LIST>
       <CATEGORYALLOCATIONS.LIST SKIP="=len(trim(O#))=0">
         <CATEGORY COLUMNREFERENCE="N"/>
         <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;No&quot;,&quot;Yes&quot;)"/>
         <COSTCENTREALLOCATIONS.LIST>
           <NAME COLUMNREFERENCE="O"/>
-          <AMOUNT SKIP="=Not(Round(GU#+GW#+GZ#+HD#,2)=0)" FORMULA="=Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#,2)+Round(CV#,2)+Round(CZ#,2)+Round(DD#,2)+Round(DH#,2)}+{Round(EJ#,2)+Round(EN#,2)+Round(ER#,2)+Round(EV#,2)+Round(EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},2),if(trim(IO#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+          <AMOUNT SKIP="=Not(Round(GU#+GW#+GZ#+HD#,2)=0)" FORMULA="=Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#,2)+Round(CV#,2)+Round(CZ#,2)+Round(DD#,2)+Round(DH#,2)}+{Round(EJ#,2)+Round(EN#,2)+Round(ER#,2)+Round(EV#,2)+Round(EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},2),if(trim(IN#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
         </COSTCENTREALLOCATIONS.LIST>
       </CATEGORYALLOCATIONS.LIST>
     </LEDGERENTRIES.LIST>
@@ -1075,14 +1075,14 @@
       <LEDGERNAME COLUMNREFERENCE="GT"/>
       <POSPAYMENTTYPE>Gift</POSPAYMENTTYPE>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;No&quot;,&quot;Yes&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="=Round({Round(GU#,2)},if(trim(IO#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="=Round({Round(GU#,2)},if(trim(IN#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
     </LEDGERENTRIES.LIST>
     <!-- Credit / Debit Card in POS -->
     <LEDGERENTRIES.LIST SKIP="=Round(GW#,2)=0">
       <LEDGERNAME COLUMNREFERENCE="GV"/>
       <POSPAYMENTTYPE>Card</POSPAYMENTTYPE>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;No&quot;,&quot;Yes&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="=Round({Round(GW#,2)},if(trim(IO#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="=Round({Round(GW#,2)},if(trim(IN#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
       <BANKALLOCATIONS.LIST>
         <DATE COLUMNREFERENCE="E"/>
         <TRANSACTIONTYPE>Others</TRANSACTIONTYPE>
@@ -1090,7 +1090,7 @@
         <INSTRUMENTNUMBER COLUMNREFERENCE="GX"/>
         <STATUS>No</STATUS>
         <PAYMENTMODE>Transacted</PAYMENTMODE>
-        <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="=Round({Round(GW#,2)},if(trim(IO#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+        <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="=Round({Round(GW#,2)},if(trim(IN#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
         <NAME FORMULA="=+&quot;udi-CARD-&quot; &amp; A# &amp; &quot;-&quot; &amp; C# &amp; &quot;-&quot; &amp; E#"/>
       </BANKALLOCATIONS.LIST>
     </LEDGERENTRIES.LIST>
@@ -1099,7 +1099,7 @@
       <LEDGERNAME COLUMNREFERENCE="GY"/>
       <POSPAYMENTTYPE>Bank</POSPAYMENTTYPE>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;No&quot;,&quot;Yes&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="=Round({Round(GZ#,2)},if(trim(IO#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="=Round({Round(GZ#,2)},if(trim(IN#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
       <BANKALLOCATIONS.LIST>
         <DATE COLUMNREFERENCE="E"/>
         <TRANSACTIONTYPE>Cheque/DD</TRANSACTIONTYPE>
@@ -1108,7 +1108,7 @@
         <INSTRUMENTNUMBER COLUMNREFERENCE="HB"/>
         <STATUS>No</STATUS>
         <PAYMENTMODE>Transacted</PAYMENTMODE>
-        <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="=Round({Round(GZ#,2)},if(trim(IO#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+        <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="=Round({Round(GZ#,2)},if(trim(IN#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
         <NAME FORMULA="=+&quot;udi-BANK-&quot; &amp; A# &amp; &quot;-&quot; &amp; C# &amp; &quot;-&quot; &amp; E#"/>
       </BANKALLOCATIONS.LIST>
     </LEDGERENTRIES.LIST>
@@ -1117,16 +1117,16 @@
       <LEDGERNAME COLUMNREFERENCE="HC"/>
       <POSPAYMENTTYPE>Cash</POSPAYMENTTYPE>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;No&quot;,&quot;Yes&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="=Round({Round(HD#,2)},if(trim(IO#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="=Round({Round(HD#,2)},if(trim(IN#)=&quot;yes&quot;,0,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
     </LEDGERENTRIES.LIST>
     <!-- Sales/Purchase Ledger -->
     <LEDGERENTRIES.LIST GROUPBY="=if(Not(And(len(trim(BC#))=0,len(trim(BD#))=0,Round(BM#,2)&lt;&gt;0)),&quot;&quot;,trim(CD#) &amp; if(Round(DK#,2)=0,Round(DM#,2),Round(DK#,2)))" SCROLL="YES" SKIP="=Not(And(len(trim(BC#))=0,len(trim(BD#))=0,Round(BM#,2)&lt;&gt;0))" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME FORMULA="=if(len(trim(CD#))&gt;0,CD#,if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;debit note&quot;\125,0))),&quot;PURCHASE &quot;,&quot;SALES &quot;) &amp; (DK#+DM#+DO#+DQ#) &amp; &quot;%&quot;)"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(BM#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FOREXAMOUNT="=Round({IY#},2)" FORMULA="={Round(BM#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(BM#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FOREXAMOUNT="=Round({IX#},2)" FORMULA="={Round(BM#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Ledger-wise description  -->
       <UDF:USERDESCRIPTION.LIST DESC="`User Description`" ISLIST="YES" TYPE="String" SKIP="=And(len(trim(CE#))=0,len(trim(CF#))=0,len(trim(CG#))=0,len(trim(CH#))=0,len(trim(CI#))=0,len(trim(CJ#))=0,len(trim(CK#))=0,len(trim(CL#))=0,len(trim(CM#))=0,len(trim(CN#))=0)">
         <UDF:USERDESCRIPTION DESC="`User Description`" COLUMNREFERENCE="CE"/>
@@ -1144,34 +1144,34 @@
         Tax Classification - Override at Voucher level 
         Applicable to Sales/Purchase with Stockitems only as tested in Tally ERP 9 Release 6.1
       -->
-      <GSTOVRDNNATURE SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)" COLUMNREFERENCE="FG"/>
-      <GSTOVRDNINELIGIBLEITC SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)" FORMULA="=if(trim(FP#)=&quot;Yes&quot;,&quot;~[~ Applicable&quot;,&quot;~[~ Not Applicable&quot;)"/>
-      <GSTOVRDNISREVCHARGEAPPL SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)" FORMULA="=if(trim(FQ#)=&quot;Yes&quot;,&quot;~[~ Applicable&quot;,&quot;~[~ Not Applicable&quot;)"/>
-      <GSTOVRDNASSESSABLEVALUE SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0,{Round(FN#,2)}=0)" FORMULA="={Round(FN#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <GSTOVRDNNATURE SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)" COLUMNREFERENCE="FG"/>
+      <GSTOVRDNINELIGIBLEITC SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)" FORMULA="=if(trim(FP#)=&quot;Yes&quot;,&quot;~[~ Applicable&quot;,&quot;~[~ Not Applicable&quot;)"/>
+      <GSTOVRDNISREVCHARGEAPPL SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)" FORMULA="=if(trim(FQ#)=&quot;Yes&quot;,&quot;~[~ Applicable&quot;,&quot;~[~ Not Applicable&quot;)"/>
+      <GSTOVRDNASSESSABLEVALUE SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0,{Round(FN#,2)}=0)" FORMULA="={Round(FN#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Tally Prime 3.0 -->
-      <GSTHSNNAME SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)" COLUMNREFERENCE="FO"/>
-      <GSTHSNINFERAPPLICABILITY SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0,len(trim(FO#))=0)">Specify Details Here</GSTHSNINFERAPPLICABILITY>
-      <RATEDETAILS.LIST SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)">
+      <GSTHSNNAME SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)" COLUMNREFERENCE="FO"/>
+      <GSTHSNINFERAPPLICABILITY SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0,len(trim(FO#))=0)">Specify Details Here</GSTHSNINFERAPPLICABILITY>
+      <RATEDETAILS.LIST SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)">
         <GSTRATEDUTYHEAD>Integrated Tax</GSTRATEDUTYHEAD>
         <GSTRATEVALUATIONTYPE>Based on Value</GSTRATEVALUATIONTYPE>
         <GSTRATE COLUMNREFERENCE="FH"/>
       </RATEDETAILS.LIST>
-      <RATEDETAILS.LIST SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)">
+      <RATEDETAILS.LIST SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)">
         <GSTRATEDUTYHEAD>Central Tax</GSTRATEDUTYHEAD>
         <GSTRATEVALUATIONTYPE>Based on Value</GSTRATEVALUATIONTYPE>
         <GSTRATE COLUMNREFERENCE="FI"/>
       </RATEDETAILS.LIST>
-      <RATEDETAILS.LIST SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)">
+      <RATEDETAILS.LIST SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)">
         <GSTRATEDUTYHEAD FORMULA="=if(Round(FK#,2)=0,&quot;State Tax&quot;,&quot;UT Tax&quot;)"/>
         <GSTRATEVALUATIONTYPE>Based on Value</GSTRATEVALUATIONTYPE>
         <GSTRATE FORMULA="=if(Round(FK#,2)=0,FJ#,FK#)"/>
       </RATEDETAILS.LIST>
-      <RATEDETAILS.LIST SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)">
+      <RATEDETAILS.LIST SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)">
         <GSTRATEDUTYHEAD>Cess</GSTRATEDUTYHEAD>
         <GSTRATEVALUATIONTYPE>Based on Value</GSTRATEVALUATIONTYPE>
         <GSTRATE COLUMNREFERENCE="FL"/>
       </RATEDETAILS.LIST>
-      <RATEDETAILS.LIST SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)">
+      <RATEDETAILS.LIST SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)">
         <GSTRATEDUTYHEAD>State Cess</GSTRATEDUTYHEAD>
         <GSTRATEVALUATIONTYPE>Based on Value</GSTRATEVALUATIONTYPE>
         <GSTRATE COLUMNREFERENCE="FM"/>
@@ -1190,23 +1190,23 @@
     <LEDGERENTRIES.LIST SKIP="={Round(BO#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME FORMULA="=if(len(trim(BP#))=0,&quot;Discount&quot;,BP#)"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- Trade Discount Amount will be always positive. Hence, we need to use the VchType -->
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;No&quot;,&quot;Yes&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(BO#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;No&quot;,&quot;Yes&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(BO#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),1,-1)"/>
     </LEDGERENTRIES.LIST>
     <!-- Ledger1 before taxes -->
     <LEDGERENTRIES.LIST GROUPBY="=trim(CQ#)" SKIP="={Round(CR#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME COLUMNREFERENCE="CQ"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(CR#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(CR#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(CR#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(CR#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Tally Prime 3.0 -->
-      <APPROPRIATEFOR SKIP="=trim(IR#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
-      <GSTAPPROPRIATETO SKIP="=trim(IR#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
+      <APPROPRIATEFOR SKIP="=trim(IQ#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
+      <GSTAPPROPRIATETO SKIP="=trim(IQ#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
       <EXCISEALLOCTYPE>Based on Value</EXCISEALLOCTYPE>
       <!-- Cost centre details -->
       <CATEGORYALLOCATIONS.LIST SKIP="=len(trim(CT#))=0">
@@ -1222,13 +1222,13 @@
     <LEDGERENTRIES.LIST GROUPBY="=trim(CU#)" SKIP="={Round(CV#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME COLUMNREFERENCE="CU"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(CV#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(CV#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(CV#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(CV#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Tally Prime 3.0 -->
-      <APPROPRIATEFOR SKIP="=trim(IR#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
-      <GSTAPPROPRIATETO SKIP="=trim(IR#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
+      <APPROPRIATEFOR SKIP="=trim(IQ#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
+      <GSTAPPROPRIATETO SKIP="=trim(IQ#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
       <EXCISEALLOCTYPE>Based on Value</EXCISEALLOCTYPE>
       <!-- Cost centre details -->
       <CATEGORYALLOCATIONS.LIST SKIP="=len(trim(CX#))=0">
@@ -1244,13 +1244,13 @@
     <LEDGERENTRIES.LIST GROUPBY="=trim(CY#)" SKIP="={Round(CZ#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME COLUMNREFERENCE="CY"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(CZ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(CZ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(CZ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(CZ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Tally Prime 3.0 -->
-      <APPROPRIATEFOR SKIP="=trim(IR#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
-      <GSTAPPROPRIATETO SKIP="=trim(IR#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
+      <APPROPRIATEFOR SKIP="=trim(IQ#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
+      <GSTAPPROPRIATETO SKIP="=trim(IQ#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
       <EXCISEALLOCTYPE>Based on Value</EXCISEALLOCTYPE>
       <!-- Cost centre details -->
       <CATEGORYALLOCATIONS.LIST SKIP="=len(trim(DB#))=0">
@@ -1266,13 +1266,13 @@
     <LEDGERENTRIES.LIST GROUPBY="=trim(DC#)" SKIP="={Round(DD#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME COLUMNREFERENCE="DC"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(DD#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(DD#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(DD#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(DD#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Tally Prime 3.0 -->
-      <APPROPRIATEFOR SKIP="=trim(IR#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
-      <GSTAPPROPRIATETO SKIP="=trim(IR#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
+      <APPROPRIATEFOR SKIP="=trim(IQ#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
+      <GSTAPPROPRIATETO SKIP="=trim(IQ#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
       <EXCISEALLOCTYPE>Based on Value</EXCISEALLOCTYPE>
       <!-- Cost centre details -->
       <CATEGORYALLOCATIONS.LIST SKIP="=len(trim(DF#))=0">
@@ -1288,13 +1288,13 @@
     <LEDGERENTRIES.LIST GROUPBY="=trim(DG#)" SKIP="={Round(DH#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME COLUMNREFERENCE="DG"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(DH#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(DH#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(DH#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(DH#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Tally Prime 3.0 -->
-      <APPROPRIATEFOR SKIP="=trim(IR#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
-      <GSTAPPROPRIATETO SKIP="=trim(IR#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
+      <APPROPRIATEFOR SKIP="=trim(IQ#)=&quot;yes&quot;">GST</APPROPRIATEFOR>
+      <GSTAPPROPRIATETO SKIP="=trim(IQ#)=&quot;yes&quot;">Both</GSTAPPROPRIATETO>
       <EXCISEALLOCTYPE>Based on Value</EXCISEALLOCTYPE>
       <!-- Cost centre details -->
       <CATEGORYALLOCATIONS.LIST SKIP="=len(trim(DJ#))=0">
@@ -1310,7 +1310,7 @@
     <LEDGERENTRIES.LIST GROUPBY="=if(len(trim(EA#))=0,trim(DK#),trim(EA#))" SKIP="={Round(DL#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME FORMULA="=if(len(trim(EA#))&gt;0,EA#,if(Or(IsError(Round(DK#,2)),len(trim(DK#))=0,DK#=0),&quot;&quot;,&quot;IGST &quot; &amp; DK# &amp; &quot;%&quot;))"/>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(DL#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(DL#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- TCS u/s 206C -->
       <TDSEXPENSEALLOCATIONS.LIST SKIP="Not(trim(FW#[1])=&quot;yes&quot;)">
         <NATUREOFPAYMENT FORMULA="=if(trim(FZ#)=&quot;Not Applicable&quot;,&quot;~[~ Not Applicable&quot;,FZ#)"/>
@@ -1321,7 +1321,7 @@
     <LEDGERENTRIES.LIST GROUPBY="=if(len(trim(EB#))=0,trim(DM#),trim(EB#))" SKIP="={Round(DN#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME FORMULA="=if(len(trim(EB#))&gt;0,EB#,if(Or(IsError(Round(DM#,2)),len(trim(DM#))=0,DM#=0),&quot;&quot;,&quot;CGST &quot; &amp; DM# &amp; &quot;%&quot;))"/>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(DN#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(DN#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- TCS u/s 206C -->
       <TDSEXPENSEALLOCATIONS.LIST SKIP="Not(trim(FW#[1])=&quot;yes&quot;)">
         <NATUREOFPAYMENT FORMULA="=if(trim(FZ#)=&quot;Not Applicable&quot;,&quot;~[~ Not Applicable&quot;,FZ#)"/>
@@ -1332,7 +1332,7 @@
     <LEDGERENTRIES.LIST GROUPBY="=if(len(trim(EC#))=0,trim(DO#),trim(EC#))" SKIP="={Round(DP#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME FORMULA="=if(len(trim(EC#))&gt;0,EC#,if(Or(IsError(Round(DO#,2)),len(trim(DO#))=0,DO#=0),&quot;&quot;,&quot;SGST &quot; &amp; DO# &amp; &quot;%&quot;))"/>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(DP#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(DP#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- TCS u/s 206C -->
       <TDSEXPENSEALLOCATIONS.LIST SKIP="Not(trim(FW#[1])=&quot;yes&quot;)">
         <NATUREOFPAYMENT FORMULA="=if(trim(FZ#)=&quot;Not Applicable&quot;,&quot;~[~ Not Applicable&quot;,FZ#)"/>
@@ -1343,40 +1343,40 @@
     <LEDGERENTRIES.LIST GROUPBY="=if(len(trim(ED#))=0,trim(DQ#),trim(ED#))" SKIP="={Round(DR#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME FORMULA="=if(len(trim(ED#))&gt;0,ED#,if(Or(IsError(Round(DQ#,2)),len(trim(DQ#))=0,DQ#=0),&quot;&quot;,&quot;UT &quot; &amp; DQ# &amp; &quot;%&quot;))"/>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(DR#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(DR#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
     </LEDGERENTRIES.LIST>
     <!-- Cess Ledger -->
     <LEDGERENTRIES.LIST GROUPBY="=if(len(trim(EE#))=0,trim(DS#),trim(EE#))" SKIP="={Round(DT#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME FORMULA="=if(len(trim(EE#))&gt;0,EE#,if(Or(IsError(Round(DS#,2)),len(trim(DS#))=0,DS#=0),&quot;&quot;,&quot;Cess &quot; &amp; DS# &amp; &quot;%&quot;))"/>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(DT#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(DT#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
     </LEDGERENTRIES.LIST>
     <!-- Addl Cess Ledger -->
     <LEDGERENTRIES.LIST GROUPBY="=if(len(trim(EF#))=0,trim(DU#),trim(EF#))" SKIP="={Round(DV#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME FORMULA="=if(len(trim(EF#))&gt;0,EF#,if(Or(IsError(Round(DU#,2)),len(trim(DU#))=0,DU#=0),&quot;&quot;,&quot;Addl Cess - &quot; &amp; DU#))"/>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(DV#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(DV#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
     </LEDGERENTRIES.LIST>
     <!-- State Cess Ledger -->
     <LEDGERENTRIES.LIST GROUPBY="=if(len(trim(EG#))=0,trim(DW#),trim(EG#))" SKIP="={Round(DX#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME FORMULA="=if(len(trim(EG#))&gt;0,EG#,if(Or(IsError(Round(DW#,2)),len(trim(DW#))=0,DW#=0),&quot;&quot;,&quot;State Cess &quot; &amp; DW# &amp; &quot;%&quot;))"/>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(DX#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(DX#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
     </LEDGERENTRIES.LIST>
     <!-- State Addl Cess Ledger -->
     <LEDGERENTRIES.LIST GROUPBY="=if(len(trim(EH#))=0,trim(DY#),trim(EH#))" SKIP="={Round(DZ#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME FORMULA="=if(len(trim(EH#))&gt;0,EH#,if(Or(IsError(Round(DY#,2)),len(trim(DY#))=0,DY#=0),&quot;&quot;,&quot;State Addl Cess - &quot; &amp; DY#))"/>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(DZ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(DZ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
     </LEDGERENTRIES.LIST>
     <!-- Ledger1 -->
     <LEDGERENTRIES.LIST GROUPBY="=trim(EI#)" SKIP="={Round(EJ#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME COLUMNREFERENCE="EI"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(EJ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(EJ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(EJ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(EJ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Cost centre details -->
       <CATEGORYALLOCATIONS.LIST SKIP="=len(trim(EL#))=0">
         <CATEGORY FORMULA="=if(len(trim(EK#))=0,&quot;Primary Cost Category&quot;,EK#)"/>
@@ -1391,10 +1391,10 @@
     <LEDGERENTRIES.LIST GROUPBY="=trim(EM#)" SKIP="={Round(EN#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME COLUMNREFERENCE="EM"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(EN#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(EN#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(EN#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(EN#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Cost centre details -->
       <CATEGORYALLOCATIONS.LIST SKIP="=len(trim(EP#))=0">
         <CATEGORY FORMULA="=if(len(trim(EO#))=0,&quot;Primary Cost Category&quot;,EO#)"/>
@@ -1409,10 +1409,10 @@
     <LEDGERENTRIES.LIST GROUPBY="=trim(EQ#)" SKIP="={Round(ER#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME COLUMNREFERENCE="EQ"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(ER#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(ER#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(ER#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(ER#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Cost centre details -->
       <CATEGORYALLOCATIONS.LIST SKIP="=len(trim(ET#))=0">
         <CATEGORY FORMULA="=if(len(trim(ES#))=0,&quot;Primary Cost Category&quot;,ES#)"/>
@@ -1427,10 +1427,10 @@
     <LEDGERENTRIES.LIST GROUPBY="=trim(EU#)" SKIP="={Round(EV#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME COLUMNREFERENCE="EU"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(EV#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(EV#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(EV#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(EV#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Cost centre details -->
       <CATEGORYALLOCATIONS.LIST SKIP="=len(trim(EX#))=0">
         <CATEGORY FORMULA="=if(len(trim(EW#))=0,&quot;Primary Cost Category&quot;,EW#)"/>
@@ -1445,10 +1445,10 @@
     <LEDGERENTRIES.LIST GROUPBY="=trim(EY#)" SKIP="={Round(EZ#,2)}=0" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
       <LEDGERNAME COLUMNREFERENCE="EY"/>
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(EZ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="={Round(EZ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if({Round(EZ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&lt;0,&quot;Yes&quot;,&quot;No&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="={Round(EZ#,2)}*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
       <!-- Cost centre details -->
       <CATEGORYALLOCATIONS.LIST SKIP="=len(trim(FB#))=0">
         <CATEGORY FORMULA="=if(len(trim(FA#))=0,&quot;Primary Cost Category&quot;,FA#)"/>
@@ -1517,27 +1517,27 @@
       </TAXOBJECTALLOCATIONS.LIST>
     </LEDGERENTRIES.LIST>
     <!-- Round Off Ledger -->
-    <LEDGERENTRIES.LIST SKIP="=Or(Not(trim(IO#)=&quot;yes&quot;),Round(Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},0),0)-Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},2),2),2)=0)" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
-      <LEDGERNAME FORMULA="=if(len(trim(IP#))=0,&quot;Round Off&quot;,IP#)"/>
+    <LEDGERENTRIES.LIST SKIP="=Or(Not(trim(IN#)=&quot;yes&quot;),Round(Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},0),0)-Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},2),2),2)=0)" ALTERNATETAGNAME="=if(And(len(trim(BC#[1]))=0,len(trim(BD#[1]))=0),&quot;ALLLEDGERENTRIES.LIST&quot;,&quot;&quot;)">
+      <LEDGERNAME FORMULA="=if(len(trim(IO#))=0,&quot;Round Off&quot;,IO#)"/>
       <!-- 
         When the value for IsInvoiceMode is set explicitly set to Yes 
-        And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;)
+        And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;)
 
         When the value of IsInvoiceMode is deemed to be Yes 
-        And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))
+        And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))
       -->
       <!-- For Invoice Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))" FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <!-- For Voucher Mode -->
-      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if(Round(Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},0),0)-Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},0),2),2)*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&gt;0,&quot;No&quot;,&quot;Yes&quot;)"/>
+      <ISDEEMEDPOSITIVE SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))" FORMULA="=if(Round(Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},0),0)-Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},0),2),2)*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)&gt;0,&quot;No&quot;,&quot;Yes&quot;)"/>
       <!-- For Invoice Mode -->
-      <TEST SKIP="=Not(Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))">ISINVOICEMODE=YES</TEST>
+      <TEST SKIP="=Not(Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0))))">ISINVOICEMODE=YES</TEST>
       <!-- For Voucher Mode -->
-      <TEST SKIP="=Or(And(Len(trim(IS#[1]))&gt;0,trim(IS#[1])=&quot;Yes&quot;),And(Len(trim(IS#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))">ISINVOICEMODE=NO</TEST>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FORMULA="=Round(Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},0),0)-Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},2),2),2)*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <TEST SKIP="=Or(And(Len(trim(IR#[1]))&gt;0,trim(IR#[1])=&quot;Yes&quot;),And(Len(trim(IR#[1]))=0,Or(len(trim(BC#[1]))&gt;0,len(trim(BD#[1]))&gt;0)))">ISINVOICEMODE=NO</TEST>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FORMULA="=Round(Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},0),0)-Round({Round(BM#,2)-Round(BO#,2)+Round(DL#,2)+Round(DN#,2)+Round(DP#,2)+Round(DR#,2)+Round(DT#,2)+Round(DV#,2)+Round(DX#,2)+Round(DZ#,2)}+{Round(CR#+CV#+CZ#+DD#+DH#,2)}+{Round(EJ#+EN#+ER#+EV#+EZ#,2)}+Round({if(trim(FW#[1])=&quot;yes&quot;,Round(GC#,2),0)},2),2),2)*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
     </LEDGERENTRIES.LIST>
     <!-- StockItems -->
-    <ALLINVENTORYENTRIES.LIST SKIPGROUPBY="=Not(IT#[1]=&quot;yes&quot;)" GROUPBY="=if(len(trim(BD#))=0,BC#,BD#)" SCROLL="YES" SKIP="=And(len(trim(BC#))=0,len(trim(BD#))=0)">
+    <ALLINVENTORYENTRIES.LIST SKIPGROUPBY="=Not(IS#[1]=&quot;yes&quot;)" GROUPBY="=if(len(trim(BD#))=0,BC#,BD#)" SCROLL="YES" SKIP="=And(len(trim(BC#))=0,len(trim(BD#))=0)">
       <BASICUSERDESCRIPTION.LIST SKIP="=And(len(trim(BQ#))=0,len(trim(BR#))=0,len(trim(BS#))=0,len(trim(BT#))=0,len(trim(BU#))=0,len(trim(BV#))=0,len(trim(BW#))=0,len(trim(BX#))=0,len(trim(BY#))=0,len(trim(BZ#))=0)">
         <BASICUSERDESCRIPTION COLUMNREFERENCE="BQ"/>
         <BASICUSERDESCRIPTION COLUMNREFERENCE="BR"/>
@@ -1553,45 +1553,45 @@
       <STOCKITEMNAME FORMULA="=if(len(trim(BD#))=0,BC#,BD#)"/>
       <MRPRATE COLUMNREFERENCE="BJ"/>
       <!-- Tally Prime 3.0 -->
-      <GSTHSNNAME SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)" COLUMNREFERENCE="FO"/>
-      <GSTHSNINFERAPPLICABILITY SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0,len(trim(FO#))=0)">Specify Details Here</GSTHSNINFERAPPLICABILITY>
+      <GSTHSNNAME SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)" COLUMNREFERENCE="FO"/>
+      <GSTHSNINFERAPPLICABILITY SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0,len(trim(FO#))=0)">Specify Details Here</GSTHSNINFERAPPLICABILITY>
       <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
       <BASICPACKAGEMARKS COLUMNREFERENCE="HO"/>
       <BASICNUMPACKAGES COLUMNREFERENCE="HP"/>
-      <RATE SKIP="=Or(HI#=&quot;yes&quot;,And(len(trim(IU#))&gt;0,len(trim(IV#))&gt;0))" COLUMNREFERENCE="BK"/>
-      <RATE SKIP="=Or(Not(HI#=&quot;yes&quot;),And(len(trim(IU#))&gt;0,len(trim(IV#))&gt;0))" FORMULA="=BK# &amp; &quot;/&quot; &amp; BG#"/>
+      <RATE SKIP="=Or(HI#=&quot;yes&quot;,And(len(trim(IT#))&gt;0,len(trim(IU#))&gt;0))" COLUMNREFERENCE="BK"/>
+      <RATE SKIP="=Or(Not(HI#=&quot;yes&quot;),And(len(trim(IT#))&gt;0,len(trim(IU#))&gt;0))" FORMULA="=BK# &amp; &quot;/&quot; &amp; BG#"/>
       <!-- Forex Rate (Not shown in Tally if Inclusive Tax is enabled for items) -->
-      <RATE SKIP="=And(len(trim(IU#))=0,len(trim(IV#))=0)" FORMULA="=IU# &amp; IW# &amp; &quot; = &quot; &amp; Round(IV#*Round(IW#,2),2) &amp; &quot;/&quot; &amp; BG#"/>
+      <RATE SKIP="=And(len(trim(IT#))=0,len(trim(IU#))=0)" FORMULA="=IT# &amp; IV# &amp; &quot; = &quot; &amp; Round(IU#*Round(IV#,2),2) &amp; &quot;/&quot; &amp; BG#"/>
       <DISCOUNT COLUMNREFERENCE="BL"/>
-      <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FOREXAMOUNT="=Round(IY#,2)" FORMULA="=if(IT#[1]=&quot;yes&quot;,{Round(BM#,2)},Round(BM#,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
-      <ACTUALQTY FORMULA="=if(IT#[1]=&quot;yes&quot;,{if(len(trim(BH#))=0,BI#,BH#)},if(len(trim(BH#))=0,BI#,BH#)) &amp; if(HI#=&quot;yes&quot;,&quot; &quot; &amp; BG#,&quot;&quot;)"/>
-      <BILLEDQTY FORMULA="=if(IT#[1]=&quot;yes&quot;,{BI#},BI#) &amp; if(HI#=&quot;yes&quot;,&quot; &quot; &amp; BG#,&quot;&quot;)"/>
+      <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FOREXAMOUNT="=Round(IX#,2)" FORMULA="=if(IS#[1]=&quot;yes&quot;,{Round(BM#,2)},Round(BM#,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+      <ACTUALQTY FORMULA="=if(IS#[1]=&quot;yes&quot;,{if(len(trim(BH#))=0,BI#,BH#)},if(len(trim(BH#))=0,BI#,BH#)) &amp; if(HI#=&quot;yes&quot;,&quot; &quot; &amp; BG#,&quot;&quot;)"/>
+      <BILLEDQTY FORMULA="=if(IS#[1]=&quot;yes&quot;,{BI#},BI#) &amp; if(HI#=&quot;yes&quot;,&quot; &quot; &amp; BG#,&quot;&quot;)"/>
       <ACCOUNTINGALLOCATIONS.LIST>
         <LEDGERNAME FORMULA="=if(len(trim(CD#))&gt;0,CD#,if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;debit note&quot;\125,0))),&quot;PURCHASE &quot;,&quot;SALES &quot;) &amp; (DK#+DM#+DO#+DQ#) &amp; &quot;%&quot;)"/>
         <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
-        <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FOREXAMOUNT="=Round(IY#,2)" FORMULA="=if(IT#[1]=&quot;yes&quot;,{Round(BM#,2)},Round(BM#,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+        <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FOREXAMOUNT="=Round(IX#,2)" FORMULA="=if(IS#[1]=&quot;yes&quot;,{Round(BM#,2)},Round(BM#,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
         <!-- 
           Tax Classification - Override at Voucher level 
           Applicable to Sales/Purchase with Stockitems only as tested in Tally ERP 9 Release 6.1
         -->
-        <GSTOVRDNNATURE SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)" COLUMNREFERENCE="FG"/>
+        <GSTOVRDNNATURE SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)" COLUMNREFERENCE="FG"/>
         <GSTOVRDNASSESSABLEVALUE SKIP="=Or(Round(FN#,2)=0,len(trim(FG#))=0)" FORMULA="=Round(FN#,2)*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
-        <RATEDETAILS.LIST SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)">
+        <RATEDETAILS.LIST SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)">
           <GSTRATEDUTYHEAD>Integrated Tax</GSTRATEDUTYHEAD>
           <GSTRATEVALUATIONTYPE>Based on Value</GSTRATEVALUATIONTYPE>
           <GSTRATE COLUMNREFERENCE="FH"/>
         </RATEDETAILS.LIST>
-        <RATEDETAILS.LIST SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)">
+        <RATEDETAILS.LIST SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)">
           <GSTRATEDUTYHEAD>Central Tax</GSTRATEDUTYHEAD>
           <GSTRATEVALUATIONTYPE>Based on Value</GSTRATEVALUATIONTYPE>
           <GSTRATE COLUMNREFERENCE="FI"/>
         </RATEDETAILS.LIST>
-        <RATEDETAILS.LIST SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)">
+        <RATEDETAILS.LIST SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)">
           <GSTRATEDUTYHEAD FORMULA="=if(Round(FK#,2)=0,&quot;State Tax&quot;,&quot;UT Tax&quot;)"/>
           <GSTRATEVALUATIONTYPE>Based on Value</GSTRATEVALUATIONTYPE>
           <GSTRATE FORMULA="=if(Round(FK#,2)=0,FJ#,FK#)"/>
         </RATEDETAILS.LIST>
-        <RATEDETAILS.LIST SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)">
+        <RATEDETAILS.LIST SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)">
           <GSTRATEDUTYHEAD>Cess</GSTRATEDUTYHEAD>
           <GSTRATEVALUATIONTYPE SKIP="=Not(And(Round(DT#,2)&gt;0,Round(DV#,2)=0))">Based on Value</GSTRATEVALUATIONTYPE>
           <GSTRATEVALUATIONTYPE SKIP="=Not(And(Round(DV#,2)&gt;0,Round(DT#,2)=0))">Based on Quantity</GSTRATEVALUATIONTYPE>
@@ -1599,7 +1599,7 @@
           <GSTRATEVALUATIONTYPE SKIP="=Not(And(Round(DT#,2)=0,Round(DV#,2)=0))">Based on Value</GSTRATEVALUATIONTYPE>
           <GSTRATE COLUMNREFERENCE="FL"/>
         </RATEDETAILS.LIST>
-        <RATEDETAILS.LIST SKIP="=Or(trim(IR#)=&quot;yes&quot;,len(trim(FG#))=0)">
+        <RATEDETAILS.LIST SKIP="=Or(trim(IQ#)=&quot;yes&quot;,len(trim(FG#))=0)">
           <GSTRATEDUTYHEAD>State Cess</GSTRATEDUTYHEAD>
           <GSTRATEVALUATIONTYPE SKIP="=Not(And(Round(DX#,2)&gt;0,Round(DZ#,2)=0))">Based on Value</GSTRATEVALUATIONTYPE>
           <GSTRATEVALUATIONTYPE SKIP="=Not(And(Round(DZ#,2)&gt;0,Round(DX#,2)=0))">Based on Quantity</GSTRATEVALUATIONTYPE>
@@ -1613,13 +1613,13 @@
           <ISDEEMEDPOSITIVE FORMULA="=if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),&quot;Yes&quot;,&quot;No&quot;)"/>
           <COSTCENTREALLOCATIONS.LIST>
             <NAME COLUMNREFERENCE="CP"/>
-            <AMOUNT FORMULA="=if(IT#[1]=&quot;yes&quot;,{Round(BM#,2)},Round(BM#,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+            <AMOUNT FORMULA="=if(IS#[1]=&quot;yes&quot;,{Round(BM#,2)},Round(BM#,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
           </COSTCENTREALLOCATIONS.LIST>
         </CATEGORYALLOCATIONS.LIST>
         <!-- TCS u/s 206C -->
         <TDSEXPENSEALLOCATIONS.LIST SKIP="Not(trim(FW#[1])=&quot;yes&quot;)">
           <NATUREOFPAYMENT FORMULA="=if(trim(FZ#)=&quot;Not Applicable&quot;,&quot;~[~ Not Applicable&quot;,FZ#)"/>
-          <TDSASSESSABLEVALUE FORMULA="=if(IT#[1]=&quot;yes&quot;,{Round(BM#,2)},Round(BM#,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+          <TDSASSESSABLEVALUE FORMULA="=if(IS#[1]=&quot;yes&quot;,{Round(BM#,2)},Round(BM#,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
         </TDSEXPENSEALLOCATIONS.LIST>
       </ACCOUNTINGALLOCATIONS.LIST>
       <BATCHALLOCATIONS.LIST>
@@ -1630,9 +1630,9 @@
         <BATCHNAME FORMULA="=if(len(trim(CA#))=0,&quot;Primary Batch&quot;,CA#)"/>
         <MFDON SKIP="=Len(trim(CB#))=0" COLUMNREFERENCE="CB"/>
         <EXPIRYPERIOD SKIP="=Len(trim(CC#))=0" COLUMNREFERENCE="CC"/>
-        <AMOUNT CURRENCY="=IU#" ROE="=IV#" CONVERSIONFACTOR="=IX#" FOREXAMOUNT="=Round(IY#,2)" FORMULA="=if(IT#[1]=&quot;yes&quot;,{Round(BM#,2)},Round(BM#,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
-        <ACTUALQTY FORMULA="=if(IT#[1]=&quot;yes&quot;,{if(len(trim(BH#))=0,BI#,BH#)},if(len(trim(BH#))=0,BI#,BH#)) &amp; if(HI#=&quot;yes&quot;,&quot; &quot; &amp; BG#,&quot;&quot;)"/>
-        <BILLEDQTY FORMULA="=if(IT#[1]=&quot;yes&quot;,{BI#},BI#) &amp; if(HI#=&quot;yes&quot;,&quot; &quot; &amp; BG#,&quot;&quot;)"/>
+        <AMOUNT CURRENCY="=IT#" ROE="=IU#" CONVERSIONFACTOR="=IW#" FOREXAMOUNT="=Round(IX#,2)" FORMULA="=if(IS#[1]=&quot;yes&quot;,{Round(BM#,2)},Round(BM#,2))*if(Not(IsError(Match(trim(B#[1]),\123&quot;payment&quot;,&quot;purchase&quot;,&quot;purchase order&quot;,&quot;receipt note&quot;,&quot;credit note&quot;\125,0))),-1,1)"/>
+        <ACTUALQTY FORMULA="=if(IS#[1]=&quot;yes&quot;,{if(len(trim(BH#))=0,BI#,BH#)},if(len(trim(BH#))=0,BI#,BH#)) &amp; if(HI#=&quot;yes&quot;,&quot; &quot; &amp; BG#,&quot;&quot;)"/>
+        <BILLEDQTY FORMULA="=if(IS#[1]=&quot;yes&quot;,{BI#},BI#) &amp; if(HI#=&quot;yes&quot;,&quot; &quot; &amp; BG#,&quot;&quot;)"/>
         <!-- For Sales Order and Purchase Order - Column F# -->
         <!-- For Delivery Note, Sales Invoice, Receipt Note, Purchase Invoice - Column AN# -->
         <ORDERNO FORMULA="=if(Or(trim(lower(B#[1]))=&quot;sales order&quot;,trim(lower(B#[1]))=&quot;purchase order&quot;),F#[1],AN#[1])"/>
